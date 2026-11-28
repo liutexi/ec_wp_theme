@@ -252,9 +252,13 @@ function echo_social_binding_form( $profileuser = null ) {
 		return;
 	}
 
+	// 绑定完成后的回跳地址：前台个人中心（不再跳 WordPress 后台）。
+	$back = function_exists( 'echo_my_page_url' ) ? echo_my_page_url() : home_url( '/' );
+	$back = add_query_arg( 'echo_social_bound', '1', $back );
+
 	$platforms = echo_social_platforms();
 	foreach ( echo_social_active_types() as $type ) {
-		$url    = add_query_arg( 'rurl', rawurlencode( admin_url( 'profile.php' ) ), home_url( 'index.php/wp-json/echo-social/login/' . $type ) );
+		$url    = add_query_arg( 'rurl', rawurlencode( $back ), home_url( 'index.php/wp-json/echo-social/login/' . $type ) );
 		$openid = get_user_meta( $profileuser->ID, 'clogin_passport_' . $type, true );
 		$label  = $platforms[ $type ] . ( $openid ? '（' . __( '已绑定', 'echo' ) . '）' : '' );
 		echo '<a class="button ' . ( $openid ? '' : 'button-primary' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a> ';
@@ -328,30 +332,40 @@ function echo_social_binding_buttons( $user = null ) {
 		return;
 	}
 
-	$arg = $user;
-	if ( ! function_exists( 'get_user_to_edit' ) ) {
-		$user_file = ABSPATH . 'wp-admin/includes/user.php';
-		if ( file_exists( $user_file ) ) {
-			require_once $user_file;
-		}
-	}
-	if ( function_exists( 'get_user_to_edit' ) ) {
-		$edit = get_user_to_edit( $user->ID );
-		if ( $edit ) {
-			$arg = $edit;
-		}
-	}
+	// 绑定成功回跳后显示一次性提示。
+	$bound_notice = isset( $_GET['echo_social_bound'] ) && '1' === (string) sanitize_text_field( wp_unslash( $_GET['echo_social_bound'] ) );
 
-	ob_start();
-	do_action( 'binding_social_media_account', $arg );
-	$html = trim( (string) ob_get_clean() );
-	if ( '' === $html ) {
-		return;
-	}
+	$back = function_exists( 'echo_my_page_url' ) ? echo_my_page_url() : home_url( '/' );
+	$back = add_query_arg( 'echo_social_bound', '1', $back );
+
+	$platforms = echo_social_platforms();
 	?>
 	<div class="echo-social-binding">
 		<h3 class="echo-social-binding__title"><?php esc_html_e( '社交账号绑定', 'echo' ); ?></h3>
-		<div class="echo-social-binding__list"><?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<?php if ( $bound_notice ) : ?>
+			<p class="echo-social-binding__notice" role="status"><?php esc_html_e( '社交账号绑定成功。', 'echo' ); ?></p>
+		<?php endif; ?>
+		<div class="echo-social-binding__list">
+			<?php foreach ( echo_social_active_types() as $type ) : ?>
+				<?php
+				$openid    = get_user_meta( $user->ID, 'clogin_passport_' . $type, true );
+				$bound     = (bool) $openid;
+				$name      = isset( $platforms[ $type ] ) ? $platforms[ $type ] : $type;
+				$bind_url  = add_query_arg( 'rurl', rawurlencode( $back ), home_url( 'index.php/wp-json/echo-social/login/' . $type ) );
+				$bind_text = $bound ? __( '已绑定', 'echo' ) : __( '绑定', 'echo' );
+				?>
+				<div class="echo-social-bind-item<?php echo $bound ? ' is-bound' : ''; ?>" data-platform="<?php echo esc_attr( $type ); ?>" data-bind-url="<?php echo esc_url( $bind_url ); ?>">
+					<img class="echo-social-bind-item__icon" src="<?php echo esc_url( echo_social_icon_url( $type ) ); ?>" alt="" />
+					<span class="echo-social-bind-item__name"><?php echo esc_html( $name ); ?></span>
+					<span class="echo-social-bind-item__status"><?php echo esc_html( $bind_text ); ?></span>
+					<?php if ( $bound ) : ?>
+						<button type="button" class="echo-social-bind-item__unbind" data-platform="<?php echo esc_attr( $type ); ?>"><?php esc_html_e( '解绑', 'echo' ); ?></button>
+					<?php else : ?>
+						<a class="echo-social-bind-item__bind" href="<?php echo esc_url( $bind_url ); ?>"><?php esc_html_e( '绑定', 'echo' ); ?></a>
+					<?php endif; ?>
+				</div>
+			<?php endforeach; ?>
+		</div>
 	</div>
 	<?php
 }
@@ -664,6 +678,54 @@ function echo_social_do_login( $user ) {
 	do_action( 'wp_login', $user->user_login, $user );
 	echo_social_redirect_after_login();
 }
+
+/* ============================================================
+ * 前台解绑（AJAX + nonce）
+ * ============================================================ */
+
+/**
+ * 解绑处理：check_ajax_referer + 登录校验 + 平台白名单
+ *
+ * @return void
+ */
+function echo_social_ajax_unbind() {
+	check_ajax_referer( 'echo_social_unbind', 'nonce' );
+
+	if ( ! is_user_logged_in() ) {
+		wp_send_json_error( array( 'message' => __( '请先登录后再操作。', 'echo' ) ) );
+	}
+
+	$type = isset( $_POST['platform'] ) ? sanitize_key( wp_unslash( $_POST['platform'] ) ) : '';
+	if ( '' === $type || ! echo_social_is_active( $type ) ) {
+		wp_send_json_error( array( 'message' => __( '无效的登录方式。', 'echo' ) ) );
+	}
+
+	$uid      = get_current_user_id();
+	$meta_key = 'clogin_passport_' . $type;
+	if ( ! get_user_meta( $uid, $meta_key, true ) ) {
+		wp_send_json_error( array( 'message' => __( '该账号尚未绑定。', 'echo' ) ) );
+	}
+
+	delete_user_meta( $uid, $meta_key );
+
+	// 若解绑的是当前社交头像来源，清掉头像缓存让它回退到默认/Gravatar。
+	$social_avatar = get_user_meta( $uid, 'clogin_passport_avatar', true );
+	if ( $social_avatar ) {
+		$still_bound = false;
+		foreach ( echo_social_active_types() as $t ) {
+			if ( get_user_meta( $uid, 'clogin_passport_' . $t, true ) ) {
+				$still_bound = true;
+				break;
+			}
+		}
+		if ( ! $still_bound ) {
+			delete_user_meta( $uid, 'clogin_passport_avatar' );
+		}
+	}
+
+	wp_send_json_success( array( 'message' => __( '已解除绑定。', 'echo' ) ) );
+}
+add_action( 'wp_ajax_echo_social_unbind', 'echo_social_ajax_unbind' );
 
 /* ============================================================
  * 头像

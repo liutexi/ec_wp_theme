@@ -184,4 +184,38 @@
 			});
 		}
 	}
+
+	/* ---------- 5. 社交账号解绑 ---------- */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('.echo-social-bind-item__unbind');
+		if (!btn) { return; }
+		e.preventDefault();
+		if (btn.disabled) { return; }
+		if (!window.confirm(C.unbindConfirm || '确定要解除该社交账号的绑定吗？')) { return; }
+
+		var platform = btn.getAttribute('data-platform');
+		var item = btn.closest('.echo-social-bind-item');
+		btn.disabled = true;
+		post('echo_social_unbind', C.sbNonce, { platform: platform }, function (res) {
+			btn.disabled = false;
+			if (res && res.success) {
+				if (item) {
+					item.classList.remove('is-bound');
+					var status = item.querySelector('.echo-social-bind-item__status');
+					if (status) { status.textContent = C.unbindSuccess || '未绑定'; }
+					var bindUrl = item.getAttribute('data-bind-url');
+					if (bindUrl) {
+						var a = document.createElement('a');
+						a.className = 'echo-social-bind-item__bind';
+						a.href = bindUrl;
+						a.textContent = C.bindText || '绑定';
+						btn.parentNode.replaceChild(a, btn);
+					}
+				}
+			} else {
+				var msg = (res && res.data && res.data.message) || C.unbindFail || '解绑失败，请重试';
+				window.alert(msg);
+			}
+		});
+	});
 })();

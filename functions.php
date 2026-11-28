@@ -261,6 +261,7 @@ function echo_scripts() {
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 				'clNonce'       => wp_create_nonce( 'echo_cl' ),
 				'ciNonce'       => wp_create_nonce( 'echo_ci' ),
+				'sbNonce'       => wp_create_nonce( 'echo_social_unbind' ),
 				'logged'        => is_user_logged_in(),
 				'needLogin'     => __( '请先登录后再操作', 'echo' ),
 				'copied'        => __( '链接已复制', 'echo' ),
@@ -269,6 +270,10 @@ function echo_scripts() {
 				'signFail'      => __( '签到失败，请重试', 'echo' ),
 				'historyTitle'  => __( '搜索历史', 'echo' ),
 				'clearHistory'  => __( '清空', 'echo' ),
+				'unbindConfirm' => __( '确定要解除该社交账号的绑定吗？', 'echo' ),
+				'unbindSuccess' => __( '已解除绑定', 'echo' ),
+				'unbindFail'    => __( '解绑失败，请重试', 'echo' ),
+				'bindText'      => __( '绑定', 'echo' ),
 			)
 		);
 	}
