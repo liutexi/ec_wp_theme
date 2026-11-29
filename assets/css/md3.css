@@ -1,0 +1,436 @@
+/**
+ * Echo — Material Design 3 (Material You) 风格层
+ *
+ * 设计要点：
+ * - 动态色彩：基于 primary 派生 tonal palette（primaryContainer / secondary / tertiary / surface*）
+ * - 大圆角：卡片 28px、按钮 full、chip 8px，squircle 视觉
+ * - 状态层（state layer）：hover / focus / press 以半透明 primary 覆盖，非改变底色
+ * - 分级 surface：surface / surfaceContainer / surfaceContainerHigh / surfaceVariant
+ * - 底部导航栏（Navigation Bar）+ 悬浮操作按钮（FAB），移动端专用
+ * - MD3 排版：Roboto / 系统字体、更大标题层级、宽松字距
+ * - 深浅色双模式：随 html[data-theme] 切换，沿用主题色联动
+ *
+ * 仅在 body.echo-style-md3 下生效，与 classic / miuix 互不干扰。
+ */
+
+/* ==========================================================================
+   1. MD3 色彩与形状变量（浅色）
+   ========================================================================== */
+body.echo-style-md3 {
+    /* MD3  tonal 派生色（基于默认 primary #6750A4；用户自定义主色时由下方 JS/inline 覆盖 primary） */
+    --md3-primary: var(--echo-primary, #6750a4);
+    --md3-on-primary: #ffffff;
+    --md3-primary-container: color-mix(in srgb, var(--md3-primary) 18%, #ffffff);
+    --md3-on-primary-container: color-mix(in srgb, var(--md3-primary) 70%, #000000);
+
+    --md3-secondary: #625b71;
+    --md3-secondary-container: #e8def8;
+    --md3-on-secondary-container: #1d192b;
+    --md3-tertiary: #7d5260;
+    --md3-tertiary-container: #ffd8e4;
+
+    --md3-surface: #ffffff;
+    --md3-surface-dim: #ded8e1;
+    --md3-surface-bright: #ffffff;
+    --md3-surface-container-low: #f7f2fa;
+    --md3-surface-container: #f3edf7;
+    --md3-surface-container-high: #ece6f0;
+    --md3-surface-container-highest: #e6e0e9;
+    --md3-surface-variant: #e7e0ec;
+    --md3-on-surface: #1d1b20;
+    --md3-on-surface-variant: #49454f;
+    --md3-outline: #79747e;
+    --md3-outline-variant: #cac4d0;
+    --md3-inverse-surface: #322f35;
+    --md3-inverse-on-surface: #f5eff7;
+
+    /* 覆盖 Echo 全局变量 */
+    --echo-bg: var(--md3-surface-container-low);
+    --echo-bg-alt: var(--md3-surface-container-low);
+    --echo-surface: var(--md3-surface);
+    --echo-text: var(--md3-on-surface);
+    --echo-text-secondary: var(--md3-on-surface-variant);
+    --echo-text-muted: #6b6570;
+    --echo-border: var(--md3-outline-variant);
+    --echo-primary: var(--md3-primary);
+    --echo-primary-hover: color-mix(in srgb, var(--md3-primary) 85%, #000000);
+    --echo-accent: var(--md3-tertiary);
+    --echo-radius: 28px;
+    --echo-radius-sm: 16px;
+    --echo-shadow: 0 1px 2px rgba(29, 27, 32, 0.06), 0 1px 3px rgba(29, 27, 32, 0.04);
+    --echo-shadow-lg: 0 8px 24px rgba(29, 27, 32, 0.12);
+    --echo-font: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --echo-transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
+
+    /* MD3 专属 */
+    --md3-state-hover: 0.08;
+    --md3-state-focus: 0.12;
+    --md3-state-press: 0.12;
+    --md3-elev-1: 0 1px 2px rgba(29, 27, 32, 0.08), 0 1px 3px rgba(29, 27, 32, 0.06);
+    --md3-elev-2: 0 2px 6px rgba(29, 27, 32, 0.10), 0 1px 4px rgba(29, 27, 32, 0.08);
+    --md3-elev-3: 0 4px 12px rgba(29, 27, 32, 0.14), 0 2px 6px rgba(29, 27, 32, 0.10);
+
+    font-family: var(--echo-font);
+    color: var(--md3-on-surface);
+    background-color: var(--echo-bg);
+    letter-spacing: 0.01em;
+}
+
+/* MD3 深色：随 html[data-theme="dark"] 切换 tonal palette */
+html[data-theme="dark"] body.echo-style-md3 {
+    --md3-on-primary: #1d1b20;
+    --md3-primary-container: color-mix(in srgb, var(--md3-primary) 30%, #1d1b20);
+    --md3-on-primary-container: color-mix(in srgb, var(--md3-primary) 72%, #ffffff);
+
+    --md3-secondary: #cab6db;
+    --md3-secondary-container: #4a4458;
+    --md3-on-secondary-container: #e8def8;
+    --md3-tertiary: #efb8c8;
+    --md3-tertiary-container: #633b48;
+
+    --md3-surface: #141218;
+    --md3-surface-dim: #141218;
+    --md3-surface-bright: #3b383e;
+    --md3-surface-container-low: #1d1b20;
+    --md3-surface-container: #211f26;
+    --md3-surface-container-high: #2b2930;
+    --md3-surface-container-highest: #36343b;
+    --md3-surface-variant: #49454f;
+    --md3-on-surface: #e6e0e9;
+    --md3-on-surface-variant: #cac4d0;
+    --md3-outline: #938f99;
+    --md3-outline-variant: #49454f;
+    --md3-inverse-surface: #e6e0e9;
+    --md3-inverse-on-surface: #322f35;
+
+    --echo-bg: var(--md3-surface-container-low);
+    --echo-bg-alt: var(--md3-surface);
+    --echo-surface: var(--md3-surface-container);
+    --echo-text: var(--md3-on-surface);
+    --echo-text-secondary: var(--md3-on-surface-variant);
+    --echo-text-muted: #a9a3ad;
+    --echo-border: var(--md3-outline-variant);
+
+    --md3-elev-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --md3-elev-2: 0 2px 6px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
+    --md3-elev-3: 0 4px 14px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   2. 状态层（state layer）通用交互
+   ========================================================================== */
+body.echo-style-md3 a,
+body.echo-style-md3 button,
+body.echo-style-md3 .echo-btn,
+body.echo-style-md3 .echo-card__readmore,
+body.echo-style-md3 .echo-nav li a {
+    transition: background-color var(--echo-transition), color var(--echo-transition), box-shadow var(--echo-transition), transform var(--echo-transition);
+}
+
+body.echo-style-md3 a:hover,
+body.echo-style-md3 button:hover {
+    text-decoration: none;
+}
+
+/* 卡片悬浮抬升 */
+body.echo-style-md3 .echo-card {
+    transition: box-shadow var(--echo-transition), transform var(--echo-transition);
+}
+body.echo-style-md3 .echo-card:hover {
+    box-shadow: var(--md3-elev-2);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. 顶部应用栏（TopAppBar）
+   ========================================================================== */
+body.echo-style-md3 .echo-header {
+    background: color-mix(in srgb, var(--md3-surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--md3-outline-variant);
+    box-shadow: none;
+}
+
+body.echo-style-md3 .echo-brand__textlogo {
+    font-family: "Roboto", var(--echo-font);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+body.echo-style-md3 .echo-nav li a {
+    border-radius: 999px;
+    padding: 8px 16px;
+    position: relative;
+    overflow: hidden;
+}
+body.echo-style-md3 .echo-nav li a:hover {
+    background: color-mix(in srgb, var(--md3-primary) 8%, transparent);
+}
+body.echo-style-md3 .echo-nav li.current-menu-item a,
+body.echo-style-md3 .echo-nav li.current_page_item a {
+    background: var(--md3-secondary-container);
+    color: var(--md3-on-secondary-container);
+}
+
+/* 顶栏图标按钮：MD3 圆形状态层 */
+body.echo-style-md3 .echo-header__actions button,
+body.echo-style-md3 .echo-theme-toggle,
+body.echo-style-md3 .echo-search-toggle,
+body.echo-style-md3 .echo-nav-toggle {
+    border-radius: 999px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--md3-on-surface-variant);
+    position: relative;
+    overflow: hidden;
+}
+body.echo-style-md3 .echo-header__actions button:hover {
+    background: color-mix(in srgb, var(--md3-primary) calc(var(--md3-state-hover) * 100%), transparent);
+}
+
+/* ==========================================================================
+   4. 卡片 / 容器 / 分页 / Chip
+   ========================================================================== */
+body.echo-style-md3 .echo-card,
+body.echo-style-md3 .echo-single,
+body.echo-style-md3 .echo-comments,
+body.echo-style-md3 .echo-sidebar > * {
+    border-radius: var(--echo-radius);
+    border: 1px solid transparent;
+    background: var(--md3-surface-container-low);
+    box-shadow: var(--md3-elev-1);
+}
+
+body.echo-style-md3 .echo-card__readmore {
+    border-radius: 999px;
+    background: var(--md3-primary-container);
+    color: var(--md3-on-primary-container);
+    padding: 8px 20px;
+    font-weight: 600;
+}
+body.echo-style-md3 .echo-card__readmore:hover {
+    background: color-mix(in srgb, var(--md3-primary) 22%, var(--md3-surface));
+}
+
+body.echo-style-md3 .echo-btn,
+body.echo-style-md3 .echo-auth__submit,
+body.echo-style-md3 button[type="submit"],
+body.echo-style-md3 .echo-fp-submitbar button {
+    border-radius: 999px;
+    text-transform: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+body.echo-style-md3 .echo-category-badge,
+body.echo-style-md3 .echo-fp-chip {
+    border-radius: 8px;
+    background: var(--md3-secondary-container);
+    color: var(--md3-on-secondary-container);
+    border: 0;
+}
+
+body.echo-style-md3 .echo-pagination .page-numbers {
+    border-radius: 999px;
+    border: 0;
+    min-width: 40px;
+    height: 40px;
+    color: var(--md3-on-surface-variant);
+    background: transparent;
+}
+body.echo-style-md3 .echo-pagination .page-numbers:hover {
+    background: color-mix(in srgb, var(--md3-primary) 8%, transparent);
+}
+body.echo-style-md3 .echo-pagination .page-numbers.current {
+    background: var(--md3-primary);
+    color: var(--md3-on-primary);
+}
+
+/* 输入框：MD3 outlined text field */
+body.echo-style-md3 input[type="text"],
+body.echo-style-md3 input[type="email"],
+body.echo-style-md3 input[type="url"],
+body.echo-style-md3 input[type="password"],
+body.echo-style-md3 input[type="search"],
+body.echo-style-md3 textarea,
+body.echo-style-md3 .echo-fp-input,
+body.echo-style-md3 .echo-fp-codearea {
+    border-radius: 12px;
+    border: 1px solid var(--md3-outline);
+    background: var(--md3-surface-container-high);
+    color: var(--md3-on-surface);
+}
+body.echo-style-md3 input:focus,
+body.echo-style-md3 textarea:focus {
+    border-color: var(--md3-primary);
+    box-shadow: 0 0 0 1px var(--md3-primary);
+    outline: none;
+}
+
+/* ==========================================================================
+   5. MD3 排版
+   ========================================================================== */
+body.echo-style-md3 .echo-card__title,
+body.echo-style-md3 .echo-single__title,
+body.echo-style-md3 .echo-page-header__title {
+    font-family: "Roboto", var(--echo-font);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+body.echo-style-md3 .echo-entry-content h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+}
+body.echo-style-md3 .echo-entry-content h3 {
+    font-size: 1.3rem;
+}
+body.echo-style-md3 .echo-entry-content {
+    line-height: 1.85;
+}
+
+/* ==========================================================================
+   6. 底部导航栏（Navigation Bar）—— 移动端
+   ========================================================================== */
+body.echo-style-md3 .echo-md3-navbar {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    body.echo-style-md3 .echo-md3-navbar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        height: 72px;
+        align-items: center;
+        justify-content: space-around;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: color-mix(in srgb, var(--md3-surface-container) 96%, transparent);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--md3-outline-variant);
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    }
+    body.echo-style-md3 .echo-md3-navbar__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 64px;
+        height: 56px;
+        border-radius: 16px;
+        color: var(--md3-on-surface-variant);
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        font-size: 0.72rem;
+        transition: background var(--echo-transition), color var(--echo-transition);
+    }
+    body.echo-style-md3 .echo-md3-navbar__item svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    /* 激活指示胶囊 */
+    body.echo-style-md3 .echo-md3-navbar__item.is-active {
+        background: var(--md3-secondary-container);
+        color: var(--md3-on-secondary-container);
+    }
+    body.echo-style-md3 .echo-md3-navbar__item.is-active::before {
+        content: '';
+        position: absolute;
+        top: 4px;
+        width: 24px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--md3-primary);
+    }
+    /* 为底部导航留出空间 */
+    body.echo-style-md3 .echo-footer {
+        padding-bottom: 88px;
+    }
+}
+
+/* ==========================================================================
+   7. 悬浮操作按钮（FAB）—— 移动端写文章
+   ========================================================================== */
+body.echo-style-md3 .echo-md3-fab {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    body.echo-style-md3 .echo-md3-fab {
+        display: inline-flex;
+        position: fixed;
+        right: 20px;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        z-index: 91;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        align-items: center;
+        justify-content: center;
+        background: var(--md3-primary-container);
+        color: var(--md3-on-primary-container);
+        box-shadow: var(--md3-elev-3);
+        text-decoration: none;
+        transition: transform var(--echo-transition), box-shadow var(--echo-transition), background var(--echo-transition);
+    }
+    body.echo-style-md3 .echo-md3-fab svg {
+        width: 26px;
+        height: 26px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    body.echo-style-md3 .echo-md3-fab:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--md3-elev-3), 0 4px 12px rgba(0, 0, 0, 0.1);
+        background: var(--md3-primary);
+        color: var(--md3-on-primary);
+    }
+    body.echo-style-md3 .echo-md3-fab:active {
+        transform: scale(0.94);
+    }
+    /* 在写文章页隐藏 FAB，避免重复入口 */
+    body.echo-style-md3.echo-front-post .echo-md3-fab {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   8. 开关 / 分段按钮（MD3 Switch & Segmented）
+   ========================================================================== */
+body.echo-style-md3 .echo-theme-toggle[aria-pressed="true"],
+body.echo-style-md3 .echo-up-dark-toggle[aria-pressed="true"] {
+    background: var(--md3-primary-container);
+    color: var(--md3-on-primary-container);
+}
+
+/* ==========================================================================
+   9. 减少动态效果偏好
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    body.echo-style-md3 *,
+    body.echo-style-md3 *::before,
+    body.echo-style-md3 *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -570,7 +570,7 @@ function echo_settings_init() {
 		array( 'my_guest_message', __( '未登录提示文案', 'echo' ), 'echo_field_textarea', array( 'rows' => 2, 'desc' => __( '留空则不显示。三种模式都会显示这段文案。', 'echo' ) ) ),
 		array( 'my_guest_shortcode', __( '第三方登录短代码', 'echo' ), 'echo_field_text', array( 'desc' => __( '可选。填入第三方登录插件提供的短代码，会渲染在登录区块下方；由管理员填写，请确认短代码来源可信。', 'echo' ) ) ),
 		array( 'my_show_sidebar', __( '显示侧边栏', 'echo' ), 'echo_field_checkbox', array( 'instant' => false, 'desc' => __( '默认关闭，个人中心整页宽度展示模块。', 'echo' ) ) ),
-		array( 'my_card_style', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ) ), 'desc' => __( '可让个人中心独立于全站风格单独设定。', 'echo' ) ) ),
+		array( 'my_card_style', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ), 'md3' => __( '强制 Material 3', 'echo' ) ), 'desc' => __( '可让个人中心独立于全站风格单独设定。', 'echo' ) ) ),
 		array( 'my_custom_css', __( '自定义 CSS', 'echo' ), 'echo_field_textarea', array( 'rows' => 6, 'class' => 'echo-code-textarea', 'desc' => __( '仅在此处填写 CSS，会追加到前台样式末尾，可用于覆盖任意细节。不要写 <style> 标签。', 'echo' ) ) ),
 	);
 
@@ -652,7 +652,7 @@ function echo_settings_init() {
 		array( 'auth_shortcode', __( '第三方登录短代码', 'echo' ), 'echo_field_text', array( 'desc' => __( '可选。填入第三方登录插件提供的短代码，会渲染在表单下方。', 'echo' ) ) ),
 
 		// 彩虹聚合登录适配（检测插件钩子自动渲染，未安装插件时零输出）
-		array( 'auth_layout', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ) ) ) ),
+		array( 'auth_layout', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ), 'md3' => __( '强制 Material 3', 'echo' ) ) ) ),
 		array( 'auth_show_sidebar', __( '显示侧边栏', 'echo' ), 'echo_field_checkbox', array( 'instant' => false, 'desc' => __( '默认关闭，登录 / 注册页整页居中展示。', 'echo' ) ) ),
 		array( 'auth_throttle', __( '提交频率限制', 'echo' ), 'echo_field_checkbox', array( 'instant' => false, 'desc' => __( '同一 IP 15 分钟内登录失败 12 次、注册 6 次、找回密码 8 次后暂停提交，防止暴力尝试与邮件轰炸。', 'echo' ) ) ),
 		array( 'auth_custom_css', __( '自定义 CSS', 'echo' ), 'echo_field_textarea', array( 'rows' => 5, 'class' => 'echo-code-textarea', 'desc' => __( '仅填写 CSS，会追加到前台样式末尾。不要写 <style> 标签。', 'echo' ) ) ),
@@ -860,7 +860,7 @@ function echo_settings_init() {
 		array( 'user_recent_posts', __( '最近文章数量', 'echo' ), 'echo_field_number', array( 'min' => 0, 'max' => 20, 'step' => 1, 'desc' => __( '填 0 不显示。', 'echo' ) ) ),
 		array( 'user_recent_comments', __( '最近评论数量', 'echo' ), 'echo_field_number', array( 'min' => 0, 'max' => 20, 'step' => 1, 'desc' => __( '填 0 不显示。', 'echo' ) ) ),
 		array( 'user_show_sidebar', __( '显示侧边栏', 'echo' ), 'echo_field_checkbox', array( 'instant' => false, 'desc' => __( '默认关闭，整页展示资料。', 'echo' ) ) ),
-		array( 'user_card_style', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ) ) ) ),
+		array( 'user_card_style', __( '卡片风格', 'echo' ), 'echo_field_select', array( 'options' => array( 'auto' => __( '跟随全局风格', 'echo' ), 'classic' => __( '强制经典', 'echo' ), 'miuix' => __( '强制 Miuix', 'echo' ), 'md3' => __( '强制 Material 3', 'echo' ) ) ) ),
 		array( 'user_portal', __( '三栏个人主页', 'echo' ), 'echo_field_checkbox', array( 'instant' => false, 'desc' => __( '开启后个人主页显示为博客式三栏：左侧资料导航、中间文章卡片流、右侧搜索/归档/分类，并隐藏该页顶部横条。', 'echo' ) ) ),
 		array( 'user_portal_tagline', __( '主页签名', 'echo' ), 'echo_field_text', array( 'desc' => __( '显示在头像下方与封面横幅上；留空则使用用户简介。', 'echo' ) ) ),
 		array( 'user_portal_posts', __( '主页文章数量', 'echo' ), 'echo_field_number', array( 'min' => 0, 'max' => 50, 'step' => 1, 'desc' => __( '中间卡片流展示的文章数量，填 0 不显示文章。', 'echo' ) ) ),
@@ -1395,8 +1395,9 @@ function echo_sanitize_settings( $input ) {
 
 	$output['sidebar_position'] = ( isset( $input['sidebar_position'] ) && 'left' === $input['sidebar_position'] ) ? 'left' : 'right';
 
-	// 界面风格：仅允许 classic / miuix
-	$output['ui_style'] = ( isset( $input['ui_style'] ) && 'miuix' === $input['ui_style'] ) ? 'miuix' : 'classic';
+	// 界面风格：classic / miuix / md3
+	$ui_style = isset( $input['ui_style'] ) ? (string) $input['ui_style'] : 'classic';
+	$output['ui_style'] = in_array( $ui_style, array( 'classic', 'miuix', 'md3' ), true ) ? $ui_style : 'classic';
 
 	// 全站深浅色：默认模式仅允许 system / light / dark
 	$theme_mode = isset( $input['theme_mode'] ) ? (string) $input['theme_mode'] : 'system';
@@ -2144,6 +2145,19 @@ function echo_field_ui_style( $args ) {
 				<span class="echo-style-choice__sub"><?php esc_html_e( 'HyperOS · 大圆角', 'echo' ); ?></span>
 			</span>
 		</label>
+
+		<label class="echo-style-choice">
+			<input type="radio" name="echo_settings[ui_style]" value="md3" <?php checked( $value, 'md3' ); ?> />
+			<span class="echo-style-choice__box echo-style-choice__box--md3">
+				<span class="echo-style-mock">
+					<span class="echo-style-mock__bar"></span>
+					<span class="echo-style-mock__card"></span>
+					<span class="echo-style-mock__card"></span>
+				</span>
+				<span class="echo-style-choice__label"><?php esc_html_e( 'Material 3', 'echo' ); ?></span>
+				<span class="echo-style-choice__sub"><?php esc_html_e( 'Material You · 动态色彩', 'echo' ); ?></span>
+			</span>
+		</label>
 	</div>
 	<?php
 	if ( ! empty( $args['desc'] ) ) {
@@ -2495,9 +2509,14 @@ function echo_settings_css() {
 	$content_width = absint( echo_get_setting( 'content_width', 1180 ) );
 	$ui_style      = echo_get_setting( 'ui_style', 'classic' );
 
-	// Miuix 风格下，若未自定义主题色，采用 HyperOS 蓝
-	if ( 'miuix' === $ui_style && '#2563eb' === strtolower( (string) $primary_color ) ) {
-		$primary_color = '#3482ff';
+	// 按风格采用默认主题色（用户自定义色不受影响）
+	$default_blue = '#2563eb';
+	if ( '#2563eb' === strtolower( (string) $primary_color ) ) {
+		if ( 'miuix' === $ui_style ) {
+			$primary_color = '#3482ff';
+		} elseif ( 'md3' === $ui_style ) {
+			$primary_color = '#6750a4';
+		}
 	}
 
 	$primary_hover = echo_darken_hex( $primary_color, -18 );
@@ -2535,16 +2554,23 @@ add_action( 'wp_enqueue_scripts', 'echo_settings_css', 20 );
  * @return void
  */
 function echo_enqueue_style_layer() {
-	if ( 'miuix' !== echo_get_setting( 'ui_style', 'classic' ) ) {
-		return;
-	}
+	$ui_style = echo_get_setting( 'ui_style', 'classic' );
 
-	wp_enqueue_style(
-		'echo-miuix',
-		get_template_directory_uri() . '/assets/css/miuix.css',
-		array( 'echo-style' ),
-		ECHO_VERSION
-	);
+	if ( 'miuix' === $ui_style ) {
+		wp_enqueue_style(
+			'echo-miuix',
+			get_template_directory_uri() . '/assets/css/miuix.css',
+			array( 'echo-style' ),
+			ECHO_VERSION
+		);
+	} elseif ( 'md3' === $ui_style ) {
+		wp_enqueue_style(
+			'echo-md3',
+			get_template_directory_uri() . '/assets/css/md3.css',
+			array( 'echo-style' ),
+			ECHO_VERSION
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'echo_enqueue_style_layer', 25 );
 
@@ -2555,8 +2581,11 @@ add_action( 'wp_enqueue_scripts', 'echo_enqueue_style_layer', 25 );
  * @return array
  */
 function echo_style_body_class( $classes ) {
-	if ( 'miuix' === echo_get_setting( 'ui_style', 'classic' ) ) {
+	$ui_style = echo_get_setting( 'ui_style', 'classic' );
+	if ( 'miuix' === $ui_style ) {
 		$classes[] = 'echo-style-miuix';
+	} elseif ( 'md3' === $ui_style ) {
+		$classes[] = 'echo-style-md3';
 	}
 	return echo_extra_body_class( $classes );
 }

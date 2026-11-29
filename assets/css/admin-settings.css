@@ -2001,3 +2001,22 @@
         padding-left: 12px;
     }
 }
+
+
+/* Material 3 风格选择卡片 */
+.echo-style-choice__box--md3 .echo-style-mock {
+    background: #f7f2fa;
+}
+.echo-style-choice__box--md3 .echo-style-mock__bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #eaddf4;
+}
+.echo-style-choice__box--md3 .echo-style-mock__card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(29, 27, 32, 0.1);
+}
+.echo-style-choice__box--md3 .echo-style-mock__card:last-child {
+    background: #e8def8;
+}

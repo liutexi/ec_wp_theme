@@ -958,7 +958,7 @@ function echo_sanitize_extra_settings( $input, &$output ) {
 	$output['my_guest_mode'] = in_array( $guest_mode, array( 'login_form', 'message', 'redirect' ), true ) ? $guest_mode : 'login_form';
 
 	$card_style = isset( $input['my_card_style'] ) ? $input['my_card_style'] : 'auto';
-	$output['my_card_style'] = in_array( $card_style, array( 'auto', 'classic', 'miuix' ), true ) ? $card_style : 'auto';
+	$output['my_card_style'] = in_array( $card_style, array( 'auto', 'classic', 'miuix', 'md3' ), true ) ? $card_style : 'auto';
 
 	// 自定义 CSS：去标签，避免闭合 style 标签注入
 	$custom_css = isset( $input['my_custom_css'] ) ? wp_strip_all_tags( $input['my_custom_css'] ) : '';
@@ -1059,7 +1059,7 @@ function echo_extra_body_class( $classes ) {
 		$classes[] = 'echo-my-enabled';
 	}
 	$style = echo_my_config( 'my_card_style', 'auto' );
-	if ( in_array( $style, array( 'classic', 'miuix' ), true ) ) {
+	if ( in_array( $style, array( 'classic', 'miuix', 'md3' ), true ) ) {
 		$classes[] = 'echo-my-card-' . $style;
 	}
 	return $classes;

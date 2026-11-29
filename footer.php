@@ -52,6 +52,43 @@
 	</div>
 </footer>
 
+<?php
+/**
+ * Material 3 风格专属：底部导航栏 + 悬浮写文章按钮
+ * 仅在启用 md3 风格时输出，移动端由 md3.css 显示（桌面端隐藏）。
+ */
+if ( 'md3' === echo_get_setting( 'ui_style', 'classic' ) ) :
+	$echo_md3_is_home     = ( is_home() || is_front_page() );
+	$echo_md3_is_my       = is_page_template( 'template-my.php' );
+	$echo_md3_is_discover = ! $echo_md3_is_home && ! $echo_md3_is_my;
+	$echo_md3_posts_url   = get_option( 'page_for_posts' ) ? get_permalink( absint( get_option( 'page_for_posts' ) ) ) : home_url( '/' );
+	?>
+	<nav class="echo-md3-navbar" aria-label="<?php esc_attr_e( '快捷导航', 'echo' ); ?>">
+		<a class="echo-md3-navbar__item <?php echo $echo_md3_is_home ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-7h4v7h4a1 1 0 0 0 1-1V9.5"/></svg>
+			<span><?php esc_html_e( '首页', 'echo' ); ?></span>
+		</a>
+		<a class="echo-md3-navbar__item <?php echo $echo_md3_is_discover ? 'is-active' : ''; ?>" href="<?php echo esc_url( $echo_md3_posts_url ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+			<span><?php esc_html_e( '发现', 'echo' ); ?></span>
+		</a>
+		<a class="echo-md3-navbar__item" href="#" data-echo-md3-search role="button" aria-label="<?php esc_attr_e( '搜索', 'echo' ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+			<span><?php esc_html_e( '搜索', 'echo' ); ?></span>
+		</a>
+		<a class="echo-md3-navbar__item <?php echo $echo_md3_is_my ? 'is-active' : ''; ?>" href="<?php echo esc_url( function_exists( 'echo_my_page_url' ) ? echo_my_page_url() : home_url( '/' ) ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+			<span><?php esc_html_e( '我的', 'echo' ); ?></span>
+		</a>
+	</nav>
+
+	<?php if ( function_exists( 'echo_front_post_can_write' ) && echo_front_post_can_write() ) : ?>
+		<a class="echo-md3-fab" href="<?php echo esc_url( echo_front_post_url() ); ?>" aria-label="<?php esc_attr_e( '写文章', 'echo' ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>
+		</a>
+	<?php endif; ?>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

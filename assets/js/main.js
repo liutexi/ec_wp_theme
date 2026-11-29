@@ -114,6 +114,15 @@
 				closeSearch();
 			}
 		});
+
+		// MD3 底部导航的搜索项：复用顶部搜索开关打开浮层
+		var md3Search = document.querySelector('[data-echo-md3-search]');
+		if (md3Search) {
+			md3Search.addEventListener('click', function (e) {
+				e.preventDefault();
+				toggle.click();
+			});
+		}
 	}
 
 	/**

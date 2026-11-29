@@ -1301,7 +1301,7 @@ function echo_sanitize_auth_settings( $input, &$output ) {
 	$output['auth_shortcode'] = isset( $input['auth_shortcode'] ) ? sanitize_text_field( $input['auth_shortcode'] ) : '';
 
 	$layout = isset( $input['auth_layout'] ) ? $input['auth_layout'] : 'auto';
-	$output['auth_layout'] = in_array( $layout, array( 'auto', 'classic', 'miuix' ), true ) ? $layout : 'auto';
+	$output['auth_layout'] = in_array( $layout, array( 'auto', 'classic', 'miuix', 'md3' ), true ) ? $layout : 'auto';
 
 	$custom_css = isset( $input['auth_custom_css'] ) ? wp_strip_all_tags( $input['auth_custom_css'] ) : '';
 	$custom_css = preg_replace( '/<\s*\/?\s*style\b[^>]*>/i', '', $custom_css );

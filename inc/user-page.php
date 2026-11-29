@@ -1793,7 +1793,7 @@ function echo_sanitize_user_settings( $input, &$output ) {
 	$output['user_recent_comments'] = $clamp( isset( $input['user_recent_comments'] ) ? $input['user_recent_comments'] : 5, 20 );
 
 	$layout = isset( $input['user_card_style'] ) ? $input['user_card_style'] : 'auto';
-	$output['user_card_style'] = in_array( $layout, array( 'auto', 'classic', 'miuix' ), true ) ? $layout : 'auto';
+	$output['user_card_style'] = in_array( $layout, array( 'auto', 'classic', 'miuix', 'md3' ), true ) ? $layout : 'auto';
 
 	$custom_css = isset( $input['user_custom_css'] ) ? wp_strip_all_tags( $input['user_custom_css'] ) : '';
 	$custom_css = preg_replace( '/<\s*\/?\s*style\b[^>]*>/i', '', $custom_css );
