@@ -95,6 +95,90 @@ function echo_get_setting( $key, $default = null ) {
  *
  * @return array id => 名称
  */
+/**
+ * 设置分类的功能域分组
+ *
+ * 返回 分组 id => array( label, icon key, sections[] )
+ * sections 顺序与 echo_settings_sections_map() 一致，未列入的分类归入「其他」。
+ *
+ * @return array
+ */
+function echo_settings_groups() {
+	return array(
+		'appearance' => array(
+			'label'    => __( '外观展示', 'echo' ),
+			'icon'     => 'appearance',
+			'sections' => array(
+				'echo_section_identity',
+				'echo_section_colors',
+				'echo_section_layout',
+				'echo_section_style',
+				'echo_section_footer',
+				'echo_section_my',
+				'echo_section_tweaks',
+			),
+		),
+		'account' => array(
+			'label'    => __( '用户与账户', 'echo' ),
+			'icon'     => 'account',
+			'sections' => array(
+				'echo_section_auth',
+				'echo_section_social',
+				'echo_section_user',
+				'echo_section_mail',
+			),
+		),
+		'content' => array(
+			'label'    => __( '内容与创作', 'echo' ),
+			'icon'     => 'content',
+			'sections' => array(
+				'echo_section_categories',
+				'echo_section_front_post',
+				'echo_section_link_go',
+				'echo_section_links',
+				'echo_section_permalink',
+			),
+		),
+		'community' => array(
+			'label'    => __( '社区互动', 'echo' ),
+			'icon'     => 'community',
+			'sections' => array(
+				'echo_section_eng',
+				'echo_section_emoji',
+				'echo_section_rel',
+				'echo_section_comment',
+				'echo_section_share',
+				'echo_section_checkin',
+				'echo_section_search',
+			),
+		),
+		'system' => array(
+			'label'    => __( '系统工具', 'echo' ),
+			'icon'     => 'system',
+			'sections' => array(
+				'echo_section_update',
+			),
+		),
+	);
+}
+
+/**
+ * 取某个功能域分组的图标
+ *
+ * @param string $key 分组 id。
+ * @return string
+ */
+function echo_settings_group_icon( $key ) {
+	$icons = array(
+		'appearance' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg>',
+		'account'    => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>',
+		'content'    => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="7" y1="8" x2="17" y2="8" /><line x1="7" y1="12" x2="17" y2="12" /><line x1="7" y1="16" x2="13" y2="16" /></svg>',
+		'community'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>',
+		'system'     => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>',
+	);
+	return isset( $icons[ $key ] ) ? $icons[ $key ] : '';
+}
+
 function echo_settings_sections_map() {
 	return array(
 		'echo_section_identity'  => __( '站点标识', 'echo' ),
@@ -1292,23 +1376,72 @@ function echo_settings_page_html() {
 			<div class="echo-settings-shell" data-current="<?php echo esc_attr( $active_id ); ?>">
 				<nav class="echo-settings-nav" aria-label="<?php esc_attr_e( '设置分类', 'echo' ); ?>">
 					<?php
-					$index = 0;
-					foreach ( $ordered as $section_id => $section ) :
-						$active = ( $section_id === $active_id ) ? ' is-active' : '';
-						$label  = ! empty( $section['title'] ) ? $section['title'] : $section_id;
+					// 按功能域分组：建立 section_id => group_key 映射，未分组归入 other。
+					$groups      = function_exists( 'echo_settings_groups' ) ? echo_settings_groups() : array();
+					$section_map = array();
+					foreach ( $groups as $group_key => $group ) {
+						if ( empty( $group['sections'] ) || ! is_array( $group['sections'] ) ) {
+							continue;
+						}
+						foreach ( $group['sections'] as $sid ) {
+							$section_map[ $sid ] = $group_key;
+						}
+					}
+
+					$grouped = array();
+					foreach ( $ordered as $section_id => $section ) {
+						$group_key             = isset( $section_map[ $section_id ] ) ? $section_map[ $section_id ] : 'other';
+						$grouped[ $group_key ][] = array( $section_id, $section );
+					}
+
+					// 未分组分类兜底组
+					if ( ! empty( $grouped['other'] ) ) {
+						$groups['other'] = array(
+							'label' => __( '其他', 'echo' ),
+							'icon'  => 'system',
+						);
+					}
+
+					foreach ( $groups as $group_key => $group ) :
+						if ( empty( $grouped[ $group_key ] ) ) {
+							continue;
+						}
+						$group_has_active = false;
+						foreach ( $grouped[ $group_key ] as $pair ) {
+							if ( $pair[0] === $active_id ) {
+								$group_has_active = true;
+								break;
+							}
+						}
 						?>
-						<button type="button"
-							class="echo-settings-nav__item<?php echo esc_attr( $active ); ?>"
-							data-target="<?php echo esc_attr( $section_id ); ?>">
-							<?php if ( function_exists( 'echo_settings_icon' ) ) : ?>
-								<span class="echo-settings-nav__icon"><?php echo echo_settings_icon( $section_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-							<?php endif; ?>
-							<span class="echo-settings-nav__text"><?php echo esc_html( $label ); ?></span>
-						</button>
-						<?php
-						++$index;
-					endforeach;
-					?>
+						<div class="echo-nav-group<?php echo $group_has_active ? ' has-active' : ''; ?>" data-group="<?php echo esc_attr( $group_key ); ?>">
+							<button type="button" class="echo-nav-group__head" aria-expanded="true">
+								<span class="echo-nav-group__icon">
+									<?php if ( function_exists( 'echo_settings_group_icon' ) ) { echo echo_settings_group_icon( isset( $group['icon'] ) ? $group['icon'] : '' ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>
+								<span class="echo-nav-group__label"><?php echo esc_html( isset( $group['label'] ) ? $group['label'] : $group_key ); ?></span>
+								<svg class="echo-nav-group__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+							</button>
+							<div class="echo-nav-group__items">
+								<?php foreach ( $grouped[ $group_key ] as $pair ) : ?>
+									<?php
+									$section_id = $pair[0];
+									$section    = $pair[1];
+									$active     = ( $section_id === $active_id ) ? ' is-active' : '';
+									$label      = ! empty( $section['title'] ) ? $section['title'] : $section_id;
+									?>
+									<button type="button"
+										class="echo-settings-nav__item<?php echo esc_attr( $active ); ?>"
+										data-target="<?php echo esc_attr( $section_id ); ?>">
+										<?php if ( function_exists( 'echo_settings_icon' ) ) : ?>
+											<span class="echo-settings-nav__icon"><?php echo echo_settings_icon( $section_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+										<?php endif; ?>
+										<span class="echo-settings-nav__text"><?php echo esc_html( $label ); ?></span>
+									</button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endforeach; ?>
 				</nav>
 
 				<div class="echo-settings-panels">

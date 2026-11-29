@@ -46,6 +46,12 @@
 
 			$items.removeClass('is-active').filter('[data-target="' + id + '"]').addClass('is-active');
 			$panels.removeClass('is-active').filter('[data-panel="' + id + '"]').addClass('is-active');
+			// 确保激活项所在分组展开
+			var $activeGroup = $items.filter('[data-target="' + id + '"]').closest('.echo-nav-group');
+			if ($activeGroup.length && $activeGroup.hasClass('is-collapsed')) {
+				$activeGroup.removeClass('is-collapsed');
+				$activeGroup.children('.echo-nav-group__head').attr('aria-expanded', 'true');
+			}
 			initColorPickers($panels.filter('[data-panel="' + id + '"]'));
 
 			if (persist) {
@@ -92,6 +98,41 @@
 		}
 
 		activate(initial, false);
+
+		// 分组折叠：恢复记忆状态（当前激活组强制展开）
+		var collapsed = [];
+		try {
+			collapsed = JSON.parse(window.localStorage.getItem('echoSettingsGroups') || '[]');
+			if (!Array.isArray(collapsed)) { collapsed = []; }
+		} catch (e) {
+			collapsed = [];
+		}
+
+		$nav.find('.echo-nav-group').each(function () {
+			var $g = $(this);
+			var key = $g.attr('data-group') || '';
+			var isCollapsed = collapsed.indexOf(key) !== -1;
+			if ($g.hasClass('has-active')) { isCollapsed = false; }
+			$g.toggleClass('is-collapsed', isCollapsed);
+			$g.children('.echo-nav-group__head').attr('aria-expanded', isCollapsed ? 'false' : 'true');
+		});
+
+		$nav.on('click', '.echo-nav-group__head', function () {
+			var $g = $(this).closest('.echo-nav-group');
+			var nowCollapsed = !$g.hasClass('is-collapsed');
+			$g.toggleClass('is-collapsed', nowCollapsed);
+			$(this).attr('aria-expanded', nowCollapsed ? 'false' : 'true');
+
+			var keys = [];
+			$nav.find('.echo-nav-group.is-collapsed').each(function () {
+				keys.push($(this).attr('data-group') || '');
+			});
+			try {
+				window.localStorage.setItem('echoSettingsGroups', JSON.stringify(keys));
+			} catch (e) {
+				/* 忽略隐私模式限制 */
+			}
+		});
 	}
 
 	/**

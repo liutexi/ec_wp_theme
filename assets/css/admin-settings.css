@@ -1890,3 +1890,114 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================================================
+   设置分类分组（功能域折叠导航）
+   ============================================================ */
+.echo-settings-nav {
+    gap: 4px;
+}
+
+.echo-nav-group {
+    margin-bottom: 6px;
+}
+
+.echo-nav-group__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #646970;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.echo-nav-group__head:hover {
+    background: #f0f0f1;
+    color: #2271b1;
+}
+
+.echo-nav-group.has-active > .echo-nav-group__head {
+    color: #2271b1;
+}
+
+.echo-nav-group__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+}
+
+.echo-nav-group__icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.echo-nav-group__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.echo-nav-group__chevron {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.echo-nav-group.is-collapsed > .echo-nav-group__head .echo-nav-group__chevron {
+    transform: rotate(-90deg);
+}
+
+.echo-nav-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    transition: max-height 0.2s ease, opacity 0.15s ease;
+    max-height: 1200px;
+    opacity: 1;
+}
+
+.echo-nav-group.is-collapsed > .echo-nav-group__items {
+    max-height: 0;
+    opacity: 0;
+}
+
+.echo-nav-group__items .echo-settings-nav__item {
+    padding-left: 20px;
+    font-size: 12.5px;
+}
+
+.echo-nav-group__items .echo-settings-nav__icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+@media screen and (max-width: 960px) {
+    .echo-settings-nav {
+        align-items: stretch;
+    }
+    .echo-nav-group {
+        flex: 1 1 180px;
+        min-width: 160px;
+        margin-bottom: 0;
+    }
+    .echo-nav-group__items .echo-settings-nav__item {
+        padding-left: 12px;
+    }
+}
