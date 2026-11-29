@@ -120,6 +120,7 @@ function echo_settings_sections_map() {
 		'echo_section_search'    => __( '搜索增强', 'echo' ),
 		'echo_section_links'      => __( '友情链接', 'echo' ),
 		'echo_section_permalink' => __( '固定链接', 'echo' ),
+		'echo_section_update'    => __( '检查更新', 'echo' ),
 	);
 }
 
@@ -190,6 +191,14 @@ function echo_settings_init() {
 		array(
 			'sanitize_callback' => 'echo_sanitize_settings',
 		)
+	);
+
+	// 检查更新（最后展示，无字段，仅渲染卡片）
+	add_settings_section(
+		'echo_section_update',
+		__( '检查更新', 'echo' ),
+		'echo_section_update_desc',
+		'echo-settings'
 	);
 
 	// 固定链接

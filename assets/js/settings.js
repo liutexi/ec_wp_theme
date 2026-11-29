@@ -18,6 +18,7 @@
 		initPostManager();
 		initBackupManager();
 		initMailTools();
+		initUpdateChecker();
 		initToast();
 	});
 
@@ -800,6 +801,61 @@
 	 * @param {string} message 提示文字
 	 * @param {string} type    success | error
 	 */
+	/**
+	 * 检查更新：手动刷新按钮（delegated，兼容卡片整体替换）
+	 */
+	function initUpdateChecker() {
+		$(document).on('click', '[data-action="echo-uc-check"]', function () {
+			var $btn = $(this);
+			if ($btn.hasClass('is-loading')) {
+				return;
+			}
+
+			var $wrap = $('#echo-uc-card-wrap');
+			if (!$wrap.length) {
+				return;
+			}
+
+			var ajaxUrl = (window.echoSettingsData && window.echoSettingsData.ajaxUrl) ||
+				(window.ajaxurl) || '';
+			var nonce = (window.echoSettingsData && window.echoSettingsData.nonce) || '';
+
+			if (!ajaxUrl) {
+				showToast('无法获取请求地址，请刷新页面', 'error');
+				return;
+			}
+
+			$btn.addClass('is-loading').prop('disabled', true);
+			$btn.find('.echo-uc-card__check-label').text('检查中…');
+
+			$.ajax({
+				url: ajaxUrl,
+				type: 'POST',
+				data: {
+					action: 'echo_uc_check',
+					nonce: nonce
+				},
+				dataType: 'json',
+				timeout: 30000
+			})
+				.done(function (res) {
+					if (res && res.success && res.data && res.data.html) {
+						$wrap.html(res.data.html);
+						showToast(res.data.has_update ? '发现新版本' : (res.data.error ? '检查失败' : '已是最新版本'), res.data.error ? 'error' : 'success');
+					} else {
+						showToast('检查更新失败，请稍后重试', 'error');
+						$btn.removeClass('is-loading').prop('disabled', false);
+						$btn.find('.echo-uc-card__check-label').text('检查更新');
+					}
+				})
+				.fail(function () {
+					showToast('检查更新失败，请稍后重试', 'error');
+					$btn.removeClass('is-loading').prop('disabled', false);
+					$btn.find('.echo-uc-card__check-label').text('检查更新');
+				});
+		});
+	}
+
 	function showToast(message, type) {
 		type = type || 'success';
 

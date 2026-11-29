@@ -69,6 +69,11 @@ require get_template_directory() . '/inc/link-go.php';
 // 引入配置备份 / 导出 / 导入
 require get_template_directory() . '/inc/backup.php';
 
+/* --------------------------------------------------------------------------
+ * 检查更新（GitHub Releases）
+ * -------------------------------------------------------------------------- */
+require get_template_directory() . '/inc/update-checker.php';
+
 /**
  * 主题初始化设置
  */
