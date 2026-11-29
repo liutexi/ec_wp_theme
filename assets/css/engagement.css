@@ -236,6 +236,14 @@
     color: #e11d48;
     background: color-mix(in srgb, #e11d48 12%, var(--echo-bg-alt));
 }
+/* 移动端加大移除按钮触控区 */
+@media (max-width: 600px) {
+    .echo-my-favorites__remove {
+        width: 36px;
+        height: 36px;
+    }
+}
+
 .echo-my-favorites__remove.is-busy {
     opacity: 0.5;
     pointer-events: none;

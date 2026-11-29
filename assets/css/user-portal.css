@@ -820,3 +820,11 @@ body.echo-up-dark .echo-up-dark-toggle__icon .echo-up-icon {
         transition: none;
     }
 }
+
+/* 手机端搜索按钮加大触控区 */
+@media (max-width: 600px) {
+    .echo-up-search__form button {
+        width: 40px;
+        height: 40px;
+    }
+}

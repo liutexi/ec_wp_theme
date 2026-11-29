@@ -34,6 +34,15 @@ img.echo-emoji {
     transition: color .15s, border-color .15s, background .15s;
 }
 
+/* 移动端加大表情入口触控区，避免 iOS 聚焦缩放（字号 ≥16px） */
+@media (max-width: 600px) {
+    .echo-emoji-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 16px;
+    }
+}
+
 .echo-emoji-btn svg {
     width: 16px;
     height: 16px;

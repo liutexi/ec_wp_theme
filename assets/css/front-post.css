@@ -1203,3 +1203,24 @@ body.echo-ui-miuix .echo-fp-panel {
         color: #e6edf3;
     }
 
+
+/* --------------------------------------------------------------------------
+   手机端触控与输入体验优化
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* iOS Safari 聚焦输入框时字号 <16px 会触发整页缩放 */
+    .echo-fp-input,
+    .echo-fp-textarea,
+    .echo-fp-codearea {
+        font-size: 16px;
+    }
+    /* 列表操作按钮加大触控区 */
+    .echo-fp-posts__action {
+        width: 40px;
+        height: 40px;
+    }
+    .echo-fp-posts__action .echo-fp-icon {
+        width: 18px;
+        height: 18px;
+    }
+}

@@ -62,6 +62,15 @@
 
 		<nav class="echo-nav" aria-label="<?php esc_attr_e( '主菜单', 'echo' ); ?>">
 			<?php
+			// 移动端抽屉快捷入口：登录/注册/写文章/我的，避免在顶栏挤占空间
+			if ( function_exists( 'echo_auth_nav_links' ) ) : ?>
+			<div class="echo-nav__quick">
+				<?php echo_auth_nav_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php if ( function_exists( 'echo_front_post_nav_link' ) ) { echo_front_post_nav_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php if ( function_exists( 'echo_my_nav_link' ) ) { echo_my_nav_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</div>
+			<?php endif; ?>
+			<?php
 			wp_nav_menu(
 				array(
 					'theme_location' => 'primary',
