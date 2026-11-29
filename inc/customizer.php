@@ -225,16 +225,56 @@ function echo_settings_menu() {
 		99                            // 位置：最底部
 	);
 
-	// 分类子项：点击直达对应分类面板
-	foreach ( echo_settings_sections_map() as $section_id => $label ) {
+	// 分类子项：按功能域分组输出（组标题 + 缩进分类项）
+	$sections = echo_settings_sections_map();
+	$groups   = function_exists( 'echo_settings_groups' ) ? echo_settings_groups() : array();
+
+	// 建立 section_id => group_key 映射，未分组归入 other
+	$section_map = array();
+	foreach ( $groups as $group_key => $group ) {
+		if ( empty( $group['sections'] ) || ! is_array( $group['sections'] ) ) {
+			continue;
+		}
+		foreach ( $group['sections'] as $sid ) {
+			$section_map[ $sid ] = $group_key;
+		}
+	}
+
+	$grouped = array();
+	foreach ( $sections as $section_id => $label ) {
+		$group_key             = isset( $section_map[ $section_id ] ) ? $section_map[ $section_id ] : 'other';
+		$grouped[ $group_key ][] = array( $section_id, $label );
+	}
+	if ( ! empty( $grouped['other'] ) && ! isset( $groups['other'] ) ) {
+		$groups['other'] = array( 'label' => __( '其他', 'echo' ) );
+	}
+
+	foreach ( $groups as $group_key => $group ) {
+		if ( empty( $grouped[ $group_key ] ) ) {
+			continue;
+		}
+
+		// 组标题项：不可点击，仅作分组标识（slug 用 #）
 		add_submenu_page(
 			'echo-settings',
-			$label . ' - ' . __( 'Echo 设置', 'echo' ),
-			$label,
+			$group['label'],
+			$group['label'],
 			'manage_options',
-			'echo-settings&panel=' . $section_id,
-			'echo_settings_page_html'
+			'echo-menu-group-' . $group_key,
+			'__return_false'
 		);
+
+		// 组内分类项：点击直达对应面板，标题加缩进前缀
+		foreach ( $grouped[ $group_key ] as $pair ) {
+			add_submenu_page(
+				'echo-settings',
+				$pair[1] . ' - ' . __( 'Echo 设置', 'echo' ),
+				$pair[1],
+				'manage_options',
+				'echo-settings&panel=' . $pair[0],
+				'echo_settings_page_html'
+			);
+		}
 	}
 
 	// 去掉 WP 自动生成的同名子项，避免重复
@@ -262,6 +302,83 @@ function echo_settings_highlight_submenu() {
 	}
 }
 add_action( 'admin_head', 'echo_settings_highlight_submenu' );
+
+/**
+ * 后台子菜单分组的视觉样式与高亮传递
+ *
+ * WordPress 后台菜单只支持两级，这里用「组标题项 + 缩进分类项」模拟分组层级。
+ * 组标题 slug 为 #echo-group-{key}，分类项 slug 为 echo-settings&panel={id}。
+ *
+ * @return void
+ */
+function echo_settings_menu_group_style() {
+	?>
+	<style>
+	#adminmenu li.menu-item-echo-group > span {
+		font-weight: 700;
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #8c8f94 !important;
+		padding-top: 10px;
+		cursor: default;
+	}
+	#adminmenu li.menu-item-echo-group:hover > span {
+		background: transparent !important;
+		color: #8c8f94 !important;
+	}
+	#adminmenu li.menu-item-echo-group::before {
+		content: '';
+		display: block;
+		margin: 6px 12px 0;
+		border-top: 1px solid #3a3f46;
+	}
+	#adminmenu li.menu-item-echo-child > a {
+		padding-left: 28px;
+		font-size: 12px;
+	}
+	#adminmenu li.menu-item-echo-group.has-active > span {
+		color: #72aee6 !important;
+	}
+	</style>
+	<script>
+	(function () {
+		var adminmenu = document.getElementById('adminmenu');
+		if (!adminmenu) { return; }
+		var links = adminmenu.querySelectorAll('a[href]');
+		for (var i = 0; i < links.length; i++) {
+			var href = links[i].getAttribute('href') || '';
+			var li = links[i].closest('li');
+			if (!li) { continue; }
+			if (href.indexOf('echo-menu-group-') !== -1) {
+				li.classList.add('menu-item-echo-group');
+				// 组标题不可点击：把 <a> 换成 <span>，保留文本
+				var a = links[i];
+				var span = document.createElement('span');
+				span.className = a.className;
+				span.textContent = a.textContent;
+				if (a.parentNode) { a.parentNode.replaceChild(span, a); }
+			} else if (href.indexOf('echo-settings&panel=') !== -1 || href.indexOf('echo-settings?panel=') !== -1) {
+				li.classList.add('menu-item-echo-child');
+			}
+		}
+		// 高亮传递：从激活的分类项向前找最近的组标题并高亮
+		var active = adminmenu.querySelector('li.menu-item-echo-child.current, li.menu-item-echo-child.wp-has-current-submenu');
+		if (active) {
+			var node = active.previousElementSibling;
+			while (node) {
+				if (node.classList && node.classList.contains('menu-item-echo-group')) {
+					node.classList.add('has-active');
+					break;
+				}
+				node = node.previousElementSibling;
+			}
+		}
+	})();
+	</script>
+	<?php
+}
+add_action( 'admin_footer', 'echo_settings_menu_group_style' );
 
 /**
  * 注册设置字段
