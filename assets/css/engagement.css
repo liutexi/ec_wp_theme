@@ -242,11 +242,11 @@
 }
 
 /* ---------- 深色模式兜底 ---------- */
-@media (prefers-color-scheme: dark) {
-    .echo-eng-bar {
+
+    html[data-theme="dark"] .echo-eng-bar {
         background: color-mix(in srgb, var(--echo-primary) 5%, var(--echo-surface));
     }
-}
+
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 600px) {

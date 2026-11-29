@@ -38,6 +38,33 @@ Tags: blog, two-columns, right-sidebar, responsive-layout, custom-menu
     --echo-transition: 0.2s ease;
 }
 
+/* ==========================================================================
+   1b. 全站深色模式（柔和护眼）
+   通过 <html data-theme="dark"> 覆盖浅色变量，全站所有使用变量的模块自动适配。
+   主色 --echo-primary 不在此覆盖，继续沿用后台主题色设置，保证换色联动。
+   ========================================================================== */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --echo-bg: #17191d;
+    --echo-bg-alt: #1b1e23;
+    --echo-surface: #22262d;
+    --echo-text: #e3e6eb;
+    --echo-text-secondary: #a9afbb;
+    --echo-text-muted: #7c838f;
+    --echo-border: #33383f;
+    --echo-primary-hover: #6b95f5;
+    --echo-accent: #38bdf8;
+    --echo-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --echo-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 深色模式主色文字：比浅色下的蓝略提亮，避免在深灰背景上发闷 */
+html[data-theme="dark"] a,
+html[data-theme="dark"] a:hover {
+    color: color-mix(in srgb, var(--echo-primary), #ffffff 18%);
+}
+
 *,
 *::before,
 *::after {
@@ -252,6 +279,44 @@ ul, ol {
 .echo-search-toggle:hover {
     color: var(--echo-primary);
     border-color: var(--echo-primary);
+}
+
+/* 全站主题切换按钮（月亮 / 太阳） */
+.echo-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--echo-border);
+    border-radius: var(--echo-radius-sm);
+    background: transparent;
+    color: var(--echo-text-secondary);
+    cursor: pointer;
+    transition: all var(--echo-transition);
+}
+
+.echo-theme-toggle:hover {
+    color: var(--echo-primary);
+    border-color: var(--echo-primary);
+}
+
+.echo-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.echo-theme-toggle .echo-theme-icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .echo-theme-toggle .echo-theme-icon-moon {
+    display: none;
+}
+
+html[data-theme="dark"] .echo-theme-toggle .echo-theme-icon-sun {
+    display: block;
 }
 
 .echo-nav-toggle {

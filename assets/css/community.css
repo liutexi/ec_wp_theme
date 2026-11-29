@@ -454,19 +454,18 @@
 /* --------------------------------------------------------------------------
    深色模式兜底
    -------------------------------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-    .echo-cl-badge--admin {
+
+    html[data-theme="dark"] .echo-cl-badge--admin {
         background: rgba(225, 29, 72, 0.16);
         color: #fb7185;
     }
 
-    .echo-checkin__btn.is-done,
-    .echo-checkin__btn:disabled {
+    html[data-theme="dark"] .echo-checkin__btn.is-done, html[data-theme="dark"] .echo-checkin__btn:disabled {
         background: #21262d;
         color: #768390;
     }
 
-    .echo-checkin__msg.is-success {
+    html[data-theme="dark"] .echo-checkin__msg.is-success {
         color: #6ee7b7;
     }
-}
+

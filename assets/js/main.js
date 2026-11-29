@@ -17,6 +17,7 @@
 		initSubmitGuard();
 		initEmailCode();
 		initPageProgress();
+		initGlobalTheme();
 		initUserPortalDarkMode();
 		initTableScroll();
 	});
@@ -856,5 +857,53 @@
 				/* 隐私模式下存储不可用，忽略 */
 			}
 		});
+	}
+
+	/**
+	 * 全站深浅色模式切换
+	 * - 顶部导航按钮触发，作用于 <html data-theme>
+	 * - localStorage 记忆偏好（键 echoTheme），与防闪烁脚本共用
+	 * - 同步 aria-pressed，无按钮时静默（后台关闭了开关）
+	 */
+	function initGlobalTheme() {
+		var btn = document.querySelector('.echo-theme-toggle');
+		var root = document.documentElement;
+		if (!btn || !root) { return; }
+
+		function current() {
+			return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+		}
+
+		function sync() {
+			var dark = current() === 'dark';
+			btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+		}
+
+		sync();
+
+		btn.addEventListener('click', function () {
+			var next = current() === 'dark' ? 'light' : 'dark';
+			root.setAttribute('data-theme', next);
+			sync();
+			try {
+				window.localStorage.setItem('echoTheme', next);
+			} catch (e) {
+				/* 隐私模式下存储不可用，忽略 */
+			}
+		});
+
+		// 系统主题变化：仅在用户没有手动选择（无本地偏好）时跟随
+		if (window.matchMedia) {
+			var mq = window.matchMedia('(prefers-color-scheme: dark)');
+			var onSystemChange = function (e) {
+				var saved = null;
+				try { saved = window.localStorage.getItem('echoTheme'); } catch (err) { saved = null; }
+				if (saved === 'light' || saved === 'dark') { return; }
+				root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+				sync();
+			};
+			if (mq.addEventListener) { mq.addEventListener('change', onSystemChange); }
+			else if (mq.addListener) { mq.addListener(onSystemChange); }
+		}
 	}
 })();

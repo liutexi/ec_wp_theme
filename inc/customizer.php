@@ -38,6 +38,8 @@ function echo_default_settings() {
 		'exclude_categories' => array(),
 		'show_category_badge' => true,
 		'ui_style'         => 'classic',
+		'theme_mode'       => 'system',
+		'theme_mode_toggle' => true,
 		'ascii_slug'      => false,
 		'admin_post_columns' => true,
 		),
@@ -249,6 +251,35 @@ function echo_settings_init() {
 		array(
 			'label_for' => 'ui_style',
 			'desc'      => __( 'Miuix 风格复刻小米 HyperOS 设计语言：大圆角、浅灰 Surface 分层、柔和不刺眼的阴影。', 'echo' ),
+		)
+	);
+
+	add_settings_field(
+		'echo_theme_mode',
+		__( '默认显示模式', 'echo' ),
+		'echo_field_select',
+		'echo-settings',
+		'echo_section_style',
+		array(
+			'label_for' => 'theme_mode',
+			'options'   => array(
+				'system' => __( '跟随系统', 'echo' ),
+				'light'  => __( '浅色', 'echo' ),
+				'dark'   => __( '深色（柔和护眼）', 'echo' ),
+			),
+			'desc'      => __( '访客首次访问使用的模式；用户手动切换后以本地选择为准。', 'echo' ),
+		)
+	);
+
+	add_settings_field(
+		'echo_theme_mode_toggle',
+		__( '显示模式切换按钮', 'echo' ),
+		'echo_field_checkbox',
+		'echo-settings',
+		'echo_section_style',
+		array(
+			'label_for' => 'theme_mode_toggle',
+			'desc'      => __( '在顶部导航栏显示深浅色切换按钮，允许访客随时切换。', 'echo' ),
 		)
 	);
 
@@ -1112,6 +1143,11 @@ function echo_sanitize_settings( $input ) {
 
 	// 界面风格：仅允许 classic / miuix
 	$output['ui_style'] = ( isset( $input['ui_style'] ) && 'miuix' === $input['ui_style'] ) ? 'miuix' : 'classic';
+
+	// 全站深浅色：默认模式仅允许 system / light / dark
+	$theme_mode = isset( $input['theme_mode'] ) ? (string) $input['theme_mode'] : 'system';
+	$output['theme_mode'] = in_array( $theme_mode, array( 'system', 'light', 'dark' ), true ) ? $theme_mode : 'system';
+	$output['theme_mode_toggle'] = isset( $input['theme_mode_toggle'] ) && '1' === (string) $input['theme_mode_toggle'];
 
 	$width                   = isset( $input['content_width'] ) ? absint( $input['content_width'] ) : $defaults['content_width'];
 	$output['content_width'] = max( 800, min( 1600, $width ) );

@@ -993,29 +993,29 @@ body.echo-ui-miuix .echo-fp-panel {
 /* --------------------------------------------------------------------------
    深色模式兜底（主题支持时）
    -------------------------------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-    .echo-fp-alert--success {
+
+    html[data-theme="dark"] .echo-fp-alert--success {
         background: #0c2a20;
         border-color: #14532d;
         color: #6ee7b7;
     }
 
-    .echo-fp-alert--error {
+    html[data-theme="dark"] .echo-fp-alert--error {
         background: #2b1214;
         border-color: #7f1d1d;
         color: #fca5a5;
     }
 
-    .echo-fp-status--publish {
+    html[data-theme="dark"] .echo-fp-status--publish {
         background: #0c2a20;
         color: #6ee7b7;
     }
 
-    .echo-fp-status--pending {
+    html[data-theme="dark"] .echo-fp-status--pending {
         background: #2b2008;
         color: #fcd34d;
     }
-}
+
 
 /* ==========================================================================
    编辑器输入模式（可视化 / Markdown / HTML）
@@ -1189,17 +1189,17 @@ body.echo-ui-miuix .echo-fp-panel {
 }
 
 /* 深色模式兜底 */
-@media (prefers-color-scheme: dark) {
-    .echo-fp-modes {
+
+    html[data-theme="dark"] .echo-fp-modes {
         background: #1f2328;
         border-color: #30363d;
     }
-    .echo-fp-mode.is-active {
+    html[data-theme="dark"] .echo-fp-mode.is-active {
         background: #2d333b;
     }
-    .echo-fp-codearea {
+    html[data-theme="dark"] .echo-fp-codearea {
         background: #0d1117;
         border-color: #30363d;
         color: #e6edf3;
     }
-}
+

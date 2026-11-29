@@ -149,26 +149,26 @@ img.echo-emoji {
 }
 
 /* 深色模式 */
-@media (prefers-color-scheme: dark) {
-    .echo-emoji-btn {
+
+    html[data-theme="dark"] .echo-emoji-btn {
         background: var(--echo-surface, #1f2430);
         color: var(--echo-text-secondary, #cbd5e1);
         border-color: var(--echo-border, #374151);
     }
-    .echo-emoji-pop {
+    html[data-theme="dark"] .echo-emoji-pop {
         background: var(--echo-surface, #1f2430);
         color: var(--echo-text, #e5e7eb);
         border-color: var(--echo-border, #374151);
     }
-    .echo-emoji-pop__search {
+    html[data-theme="dark"] .echo-emoji-pop__search {
         background: var(--echo-bg, #171b24);
         color: var(--echo-text, #e5e7eb);
         border-color: var(--echo-border, #374151);
     }
-    .echo-emoji-pop__item:hover {
+    html[data-theme="dark"] .echo-emoji-pop__item:hover {
         background: var(--echo-bg-alt, #2a3140);
     }
-}
+
 
 /* Miuix 风格：主题类命中时也切换深色（与主题其他模块一致） */
 body.echo-ui-miuix .echo-emoji-pop,
