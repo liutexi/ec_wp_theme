@@ -225,7 +225,9 @@ function echo_settings_menu() {
 		99                            // 位置：最底部
 	);
 
-	// 分类子项：按功能域分组输出（组标题 + 缩进分类项）
+	// 分类子项：只注册真实分类页面（分组标题由后台 JS 视觉注入，不占用菜单项）。
+	// 关键：WordPress 会把顶级菜单的 slug 替换为「第一个子项」的 slug，
+	// 因此第一个子项必须是可渲染的分类页，否则点击「Echo 设置」总项会进入空白页。
 	$sections = echo_settings_sections_map();
 	$groups   = function_exists( 'echo_settings_groups' ) ? echo_settings_groups() : array();
 
@@ -240,41 +242,33 @@ function echo_settings_menu() {
 		}
 	}
 
-	$grouped = array();
-	foreach ( $sections as $section_id => $label ) {
-		$group_key             = isset( $section_map[ $section_id ] ) ? $section_map[ $section_id ] : 'other';
-		$grouped[ $group_key ][] = array( $section_id, $label );
-	}
-	if ( ! empty( $grouped['other'] ) && ! isset( $groups['other'] ) ) {
-		$groups['other'] = array( 'label' => __( '其他', 'echo' ) );
-	}
-
+	// 按分组顺序重排分类项，保证视觉分组与注册顺序一致
+	$ordered = array();
 	foreach ( $groups as $group_key => $group ) {
-		if ( empty( $grouped[ $group_key ] ) ) {
+		if ( empty( $group['sections'] ) || ! is_array( $group['sections'] ) ) {
 			continue;
 		}
+		foreach ( $group['sections'] as $sid ) {
+			if ( isset( $sections[ $sid ] ) ) {
+				$ordered[ $sid ] = $sections[ $sid ];
+			}
+		}
+	}
+	foreach ( $sections as $sid => $label ) {
+		if ( ! isset( $ordered[ $sid ] ) ) {
+			$ordered[ $sid ] = $label;
+		}
+	}
 
-		// 组标题项：不可点击，仅作分组标识（slug 用 #）
+	foreach ( $ordered as $section_id => $label ) {
 		add_submenu_page(
 			'echo-settings',
-			$group['label'],
-			$group['label'],
+			$label . ' - ' . __( 'Echo 设置', 'echo' ),
+			$label,
 			'manage_options',
-			'echo-menu-group-' . $group_key,
-			'__return_false'
+			'echo-settings&panel=' . $section_id,
+			'echo_settings_page_html'
 		);
-
-		// 组内分类项：点击直达对应面板，标题加缩进前缀
-		foreach ( $grouped[ $group_key ] as $pair ) {
-			add_submenu_page(
-				'echo-settings',
-				$pair[1] . ' - ' . __( 'Echo 设置', 'echo' ),
-				$pair[1],
-				'manage_options',
-				'echo-settings&panel=' . $pair[0],
-				'echo_settings_page_html'
-			);
-		}
 	}
 
 	// 去掉 WP 自动生成的同名子项，避免重复
@@ -306,24 +300,51 @@ add_action( 'admin_head', 'echo_settings_highlight_submenu' );
 /**
  * 后台子菜单分组的视觉样式与高亮传递
  *
- * WordPress 后台菜单只支持两级，这里用「组标题项 + 缩进分类项」模拟分组层级。
- * 组标题 slug 为 #echo-group-{key}，分类项 slug 为 echo-settings&panel={id}。
+ * 分组标题由 JS 动态注入为 <li>（不可点击），不注册为 WordPress 子菜单页面，
+ * 避免 WordPress 将顶级菜单 slug 替换为空白组标题项导致「总项点不开」。
+ * 无 JS 时自动降级为 beta3 的平铺分类列表，功能不受影响。
  *
  * @return void
  */
 function echo_settings_menu_group_style() {
+	$sections = echo_settings_sections_map();
+	$groups   = function_exists( 'echo_settings_groups' ) ? echo_settings_groups() : array();
+
+	// 构造 JS 用分组数据：每组标签 + 该组分类面板 id 列表
+	$group_data = array();
+	foreach ( $groups as $group_key => $group ) {
+		if ( empty( $group['sections'] ) || ! is_array( $group['sections'] ) ) {
+			continue;
+		}
+		$sids = array();
+		foreach ( $group['sections'] as $sid ) {
+			if ( isset( $sections[ $sid ] ) ) {
+				$sids[] = $sid;
+			}
+		}
+		if ( $sids ) {
+			$group_data[] = array(
+				'key'    => $group_key,
+				'label'  => $group['label'],
+				'sections' => $sids,
+			);
+		}
+	}
 	?>
 	<style>
-	#adminmenu li.menu-item-echo-group > span {
+	#adminmenu li.menu-item-echo-group > span,
+	#adminmenu li.menu-item-echo-group > div.wp-menu-name {
 		font-weight: 700;
 		font-size: 11px;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: #8c8f94 !important;
-		padding-top: 10px;
+		padding: 10px 12px 4px !important;
 		cursor: default;
+		display: block;
 	}
-	#adminmenu li.menu-item-echo-group:hover > span {
+	#adminmenu li.menu-item-echo-group:hover > span,
+	#adminmenu li.menu-item-echo-group:hover > div.wp-menu-name {
 		background: transparent !important;
 		color: #8c8f94 !important;
 	}
@@ -337,7 +358,8 @@ function echo_settings_menu_group_style() {
 		padding-left: 28px;
 		font-size: 12px;
 	}
-	#adminmenu li.menu-item-echo-group.has-active > span {
+	#adminmenu li.menu-item-echo-group.has-active > span,
+	#adminmenu li.menu-item-echo-group.has-active > div.wp-menu-name {
 		color: #72aee6 !important;
 	}
 	</style>
@@ -345,23 +367,45 @@ function echo_settings_menu_group_style() {
 	(function () {
 		var adminmenu = document.getElementById('adminmenu');
 		if (!adminmenu) { return; }
+		var groupData = <?php echo wp_json_encode( $group_data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>;
+		if (!groupData || !groupData.length) { return; }
+
+		// panel id -> 分组
+		var panelGroup = {};
+		groupData.forEach(function (g) {
+			g.sections.forEach(function (sid) { panelGroup[sid] = g; });
+		});
+
+		// 收集真实的分类子项 <a>（href 里 & 可能被转义为 &amp;）
+		var childLinks = [];
 		var links = adminmenu.querySelectorAll('a[href]');
 		for (var i = 0; i < links.length; i++) {
-			var href = links[i].getAttribute('href') || '';
-			var li = links[i].closest('li');
-			if (!li) { continue; }
-			if (href.indexOf('echo-menu-group-') !== -1) {
-				li.classList.add('menu-item-echo-group');
-				// 组标题不可点击：把 <a> 换成 <span>，保留文本
-				var a = links[i];
-				var span = document.createElement('span');
-				span.className = a.className;
-				span.textContent = a.textContent;
-				if (a.parentNode) { a.parentNode.replaceChild(span, a); }
-			} else if (href.indexOf('echo-settings&panel=') !== -1 || href.indexOf('echo-settings?panel=') !== -1) {
-				li.classList.add('menu-item-echo-child');
+			var raw = links[i].getAttribute('href') || '';
+			var href = raw.replace(/&amp;/g, '&');
+			var m = href.match(/[?&]panel=([a-z0-9_]+)/i);
+			if (m && panelGroup[m[1]]) {
+				childLinks.push({ li: links[i].closest('li'), panel: m[1], group: panelGroup[m[1]] });
 			}
 		}
+		if (!childLinks.length) { return; }
+
+		// 每组只在其第一个分类项前注入一次分组标题
+		var injected = {};
+		childLinks.forEach(function (item) {
+			item.li.classList.add('menu-item-echo-child');
+			var g = item.group;
+			if (!injected[g.key]) {
+				injected[g.key] = true;
+				var head = document.createElement('li');
+				head.className = 'menu-item-echo-group';
+				var name = document.createElement('div');
+				name.className = 'wp-menu-name';
+				name.textContent = g.label;
+				head.appendChild(name);
+				item.li.parentNode.insertBefore(head, item.li);
+			}
+		});
+
 		// 高亮传递：从激活的分类项向前找最近的组标题并高亮
 		var active = adminmenu.querySelector('li.menu-item-echo-child.current, li.menu-item-echo-child.wp-has-current-submenu');
 		if (active) {
