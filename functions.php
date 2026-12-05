@@ -74,6 +74,9 @@ require get_template_directory() . '/inc/backup.php';
  * -------------------------------------------------------------------------- */
 require get_template_directory() . '/inc/update-checker.php';
 
+// 引入发现页（/discover 路由 + 模板）
+require get_template_directory() . '/inc/discover.php';
+
 /**
  * 主题初始化设置
  */
@@ -329,6 +332,15 @@ function echo_scripts() {
 				'autoText'  => __( '%d 秒后自动跳转…', 'echo' ),
 			)
 		);
+	}
+
+	// 发现页样式：仅在发现页加载
+	if ( function_exists( 'echo_discover_is_page' ) && echo_discover_is_page() ) {
+		$dc_css = get_template_directory() . '/assets/css/discover.css';
+		if ( file_exists( $dc_css ) ) {
+			$dc_ver = ECHO_VERSION . '.' . filemtime( $dc_css );
+			wp_enqueue_style( 'echo-discover', get_template_directory_uri() . '/assets/css/discover.css', array( 'echo-style' ), $dc_ver );
+		}
 	}
 
 	// 评论回复脚本

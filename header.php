@@ -68,6 +68,9 @@
 				<?php echo_auth_nav_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( function_exists( 'echo_front_post_nav_link' ) ) { echo_front_post_nav_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( function_exists( 'echo_my_nav_link' ) ) { echo_my_nav_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php if ( function_exists( 'echo_discover_url' ) ) : ?>
+				<a class="echo-nav__quick-discover" href="<?php echo esc_url( echo_discover_url() ); ?>"><?php esc_html_e( '发现', 'echo' ); ?></a>
+				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 			<?php

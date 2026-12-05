@@ -1,0 +1,309 @@
+/**
+ * Echo — 发现页样式
+ *
+ * 依赖 style.css 的全局变量，自动兼容经典 / Miuix / Material 3 三种风格与深浅色。
+ * MD3 风格下由 md3.css 提供更大圆角、状态层与色调。
+ */
+
+/* ==========================================================================
+   1. 页头
+   ========================================================================== */
+.echo-discover .echo-container {
+    padding-top: 32px;
+}
+
+.echo-discover__hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.echo-discover__title {
+    font-size: 2rem;
+    margin: 0 0 6px;
+    color: var(--echo-text);
+    letter-spacing: -0.01em;
+}
+
+.echo-discover__subtitle {
+    margin: 0;
+    color: var(--echo-text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 搜索框 */
+.echo-discover__search {
+    position: relative;
+    flex: 0 1 320px;
+    display: flex;
+    align-items: center;
+}
+
+.echo-discover__search svg {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    stroke: var(--echo-text-muted);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.echo-discover__search input[type="search"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 42px;
+    border-radius: 999px;
+    border: 1px solid var(--echo-border);
+    background: var(--echo-surface);
+    color: var(--echo-text);
+    font-size: 0.95rem;
+    transition: border-color var(--echo-transition), box-shadow var(--echo-transition);
+}
+
+.echo-discover__search input[type="search"]:focus {
+    outline: none;
+    border-color: var(--echo-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--echo-primary) 16%, transparent);
+}
+
+/* ==========================================================================
+   2. 工具栏（排序 + 分类）
+   ========================================================================== */
+.echo-discover__toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--echo-border);
+}
+
+/* 排序分段按钮 */
+.echo-discover__sorts {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--echo-primary) 7%, var(--echo-surface));
+    align-self: flex-start;
+}
+
+.echo-discover__sort {
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--echo-text-secondary);
+    text-decoration: none;
+    transition: background var(--echo-transition), color var(--echo-transition);
+}
+
+.echo-discover__sort:hover {
+    color: var(--echo-text);
+}
+
+.echo-discover__sort.is-active {
+    background: var(--echo-surface);
+    color: var(--echo-primary);
+    box-shadow: var(--echo-shadow);
+}
+
+/* 分类 chips */
+.echo-discover__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.echo-discover__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--echo-border);
+    background: var(--echo-surface);
+    color: var(--echo-text-secondary);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background var(--echo-transition), color var(--echo-transition), border-color var(--echo-transition);
+}
+
+.echo-discover__chip:hover {
+    border-color: var(--echo-primary);
+    color: var(--echo-primary);
+}
+
+.echo-discover__chip.is-active {
+    background: var(--echo-primary);
+    border-color: var(--echo-primary);
+    color: #fff;
+}
+
+.echo-discover__chip-count {
+    font-size: 0.75rem;
+    opacity: 0.72;
+}
+
+/* ==========================================================================
+   3. 文章网格
+   ========================================================================== */
+.echo-discover__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.echo-discover__grid > .echo-card {
+    margin: 0;
+    padding: 20px;
+}
+
+.echo-discover__grid > .echo-card .echo-thumbnail {
+    margin: -20px -20px 14px;
+}
+
+.echo-discover__grid > .echo-card .echo-thumbnail img,
+.echo-discover__grid > .echo-card .echo-thumbnail--placeholder {
+    height: 168px;
+}
+
+.echo-discover__grid > .echo-card .echo-card__title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+/* ==========================================================================
+   4. 空状态与分页
+   ========================================================================== */
+.echo-discover__empty {
+    text-align: center;
+    padding: 72px 24px;
+    color: var(--echo-text-secondary);
+}
+
+.echo-discover__empty svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--echo-text-muted);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 14px;
+}
+
+.echo-discover__empty p {
+    margin: 0 0 18px;
+}
+
+.echo-discover__pagination {
+    margin-top: 32px;
+}
+
+/* ==========================================================================
+   5. 响应式
+   ========================================================================== */
+@media (max-width: 860px) {
+    .echo-discover__hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .echo-discover__search {
+        flex-basis: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .echo-discover .echo-container {
+        padding-top: 20px;
+    }
+
+    .echo-discover__title {
+        font-size: 1.6rem;
+    }
+
+    .echo-discover__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .echo-discover__sorts {
+        width: 100%;
+    }
+
+    .echo-discover__sort {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 0.86rem;
+    }
+
+    /* 分类 chips 横向滚动，避免多分类时换行过高 */
+    .echo-discover__cats {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .echo-discover__cats::-webkit-scrollbar {
+        display: none;
+    }
+
+    .echo-discover__chip {
+        flex: none;
+        min-height: 36px;
+    }
+}
+
+/* ==========================================================================
+   6. Material 3 风格微调
+   ========================================================================== */
+body.echo-style-md3 .echo-discover__sorts {
+    border-radius: 999px;
+    background: var(--md3-surface-container);
+}
+
+body.echo-style-md3 .echo-discover__sort.is-active {
+    background: var(--md3-secondary-container);
+    color: var(--md3-on-secondary-container);
+    box-shadow: none;
+}
+
+body.echo-style-md3 .echo-discover__chip.is-active {
+    background: var(--md3-primary);
+    border-color: var(--md3-primary);
+    color: var(--md3-on-primary);
+}
+
+body.echo-style-md3 .echo-discover__search input[type="search"] {
+    border-radius: 999px;
+    background: var(--md3-surface-container);
+}
+
+/* ==========================================================================
+   7. 深浅色兜底
+   ========================================================================== */
+html[data-theme="dark"] .echo-discover__search input[type="search"] {
+    background: var(--echo-surface);
+    color: var(--echo-text);
+}
+
+html[data-theme="dark"] .echo-discover__sorts {
+    background: color-mix(in srgb, var(--echo-primary) 14%, var(--echo-surface));
+}
+
+html[data-theme="dark"] .echo-discover__sort.is-active {
+    background: var(--echo-surface);
+}

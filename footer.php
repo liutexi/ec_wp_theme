@@ -60,8 +60,11 @@
 if ( 'md3' === echo_get_setting( 'ui_style', 'classic' ) ) :
 	$echo_md3_is_home     = ( is_home() || is_front_page() );
 	$echo_md3_is_my       = is_page_template( 'template-my.php' );
-	$echo_md3_is_discover = ! $echo_md3_is_home && ! $echo_md3_is_my;
-	$echo_md3_posts_url   = get_option( 'page_for_posts' ) ? get_permalink( absint( get_option( 'page_for_posts' ) ) ) : home_url( '/' );
+	$echo_md3_is_discover = function_exists( 'echo_discover_is_page' ) && echo_discover_is_page();
+	// 「发现」指向真实发现页，避免未设置文章页时回退首页
+	$echo_md3_posts_url   = function_exists( 'echo_discover_url' )
+		? echo_discover_url()
+		: ( get_option( 'page_for_posts' ) ? get_permalink( absint( get_option( 'page_for_posts' ) ) ) : home_url( '/' ) );
 	?>
 	<nav class="echo-md3-navbar" aria-label="<?php esc_attr_e( '快捷导航', 'echo' ); ?>">
 		<a class="echo-md3-navbar__item <?php echo $echo_md3_is_home ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>">
